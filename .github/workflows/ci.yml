@@ -1,0 +1,60 @@
+name: CI
+
+on:
+  pull_request:
+  workflow_call:
+    inputs:
+      release:
+        type: boolean
+        default: false
+    outputs:
+      version:
+        value: ${{ jobs.check.outputs.version }}
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Check extension
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.package.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm test
+      - name: Package browser ZIPs
+        id: package
+        run: |
+          npm run package
+          echo "version=$(node -p "require('./package.json').version")" >> "$GITHUB_OUTPUT"
+      - name: Test the packaged Chrome extension
+        env:
+          VERSION: ${{ steps.package.outputs.version }}
+        run: |
+          npx --no-install playwright-core install --with-deps chromium --no-shell
+          unzip -q "artifacts/sl-marketplace-enhancer-$VERSION-chromium.zip" -d "$RUNNER_TEMP/chromium-extension"
+          node scripts/check-chromium.js "$RUNNER_TEMP/chromium-extension"
+      - name: Archive release source
+        if: inputs.release
+        env:
+          VERSION: ${{ steps.package.outputs.version }}
+        run: |
+          prefix="sl-marketplace-enhancer-$VERSION"
+          git archive --format=zip --prefix="$prefix/" --output="artifacts/$prefix-source.zip" HEAD
+      - name: Save checked release assets
+        if: inputs.release
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release-assets
+          path: artifacts/*.zip
+          if-no-files-found: error
+          overwrite: true

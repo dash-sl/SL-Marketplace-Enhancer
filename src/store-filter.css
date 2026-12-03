@@ -1,0 +1,128 @@
+[data-slme-store-hidden],
+.slme-hide-related :is(.listing__related, #product-related-items) {
+  display: none !important;
+}
+.slme-store-toast,
+.slme-empty-results {
+  box-sizing: border-box;
+  font:
+    1rem/1.5 system-ui,
+    sans-serif;
+  padding: 1rem;
+  border: 1px solid #bbb;
+  border-radius: 0.4rem;
+  background: #fff;
+  color: #222;
+}
+section.slme-store-notice {
+  box-sizing: border-box;
+  align-self: start;
+  justify-self: center;
+  flex: 0 0 auto;
+  inline-size: min(460px, calc(100% - 32px));
+  block-size: fit-content;
+  min-block-size: 0;
+  margin: clamp(24px, 7vh, 68px) auto;
+  padding: clamp(20px, 3vw, 32px);
+  border: 1px solid #ccd9dd;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 3px 14px rgb(22 57 70 / 7%);
+  text-align: start;
+  color: #172f39;
+  font:
+    16px/1.5 system-ui,
+    sans-serif;
+  overflow-wrap: anywhere;
+}
+.slme-store-notice > p {
+  margin: 0;
+  color: #475b64;
+  font: inherit;
+}
+.slme-store-notice > .slme-blocked-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font:
+    600 13px/1.4 system-ui,
+    sans-serif;
+  color: #325966;
+}
+.slme-blocked-status::before {
+  content: "";
+  flex: none;
+  box-sizing: border-box;
+  width: 16px;
+  height: 16px;
+  border: 1.75px solid currentColor;
+  border-radius: 50%;
+  background: linear-gradient(
+    45deg,
+    transparent 44%,
+    currentColor 45% 55%,
+    transparent 56%
+  );
+}
+.slme-store-notice > h1 {
+  margin: 12px 0 6px;
+  padding: 0;
+  color: inherit;
+  font:
+    650 clamp(22px, 3vw, 28px)/1.2 system-ui,
+    sans-serif;
+  letter-spacing: -0.025em;
+  text-align: start;
+}
+.slme-blocked-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+}
+.slme-blocked-actions > button[type="button"] {
+  appearance: none;
+  box-sizing: border-box;
+  width: auto;
+  min-height: 40px;
+  margin: 0;
+  padding: 8px 16px !important;
+  border: 1px solid #9aafb6 !important;
+  border-radius: 7px !important;
+  background: #fff !important;
+  color: #24434f !important;
+  box-shadow: none !important;
+  font:
+    600 15px/1.4 system-ui,
+    sans-serif;
+  text-shadow: none;
+  cursor: pointer;
+}
+.slme-blocked-actions > button[type="button"]:hover {
+  background: #edf4f6 !important;
+}
+.slme-blocked-actions > button[type="button"]:first-child {
+  color: #fff !important;
+  background: #174e60 !important;
+  border-color: #174e60 !important;
+}
+.slme-blocked-actions > button[type="button"]:first-child:hover {
+  background: #103a49 !important;
+}
+.slme-blocked-actions > button[type="button"]:focus-visible {
+  outline: 3px solid #007b9e;
+  outline-offset: 3px;
+}
+.slme-store-toast button {
+  margin-inline-start: 0.7rem;
+  font: inherit;
+  cursor: pointer;
+}
+.slme-store-toast {
+  position: fixed;
+  z-index: 2147483647;
+  inset-inline-end: 1rem;
+  bottom: 1rem;
+  max-width: min(28rem, 90vw);
+  box-shadow: 0 2px 12px #0003;
+}

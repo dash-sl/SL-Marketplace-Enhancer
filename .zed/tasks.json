@@ -1,0 +1,26 @@
+[
+  {
+    "label": "Check extension",
+    "command": "npm",
+    "args": ["run", "check"],
+    "cwd": "$ZED_WORKTREE_ROOT"
+  },
+  {
+    "label": "Test extension",
+    "command": "npm",
+    "args": ["test"],
+    "cwd": "$ZED_WORKTREE_ROOT"
+  },
+  {
+    "label": "Build unpacked extensions",
+    "command": "npm",
+    "args": ["run", "build"],
+    "cwd": "$ZED_WORKTREE_ROOT"
+  },
+  {
+    "label": "Package both browsers",
+    "command": "npm",
+    "args": ["run", "package"],
+    "cwd": "$ZED_WORKTREE_ROOT"
+  }
+]

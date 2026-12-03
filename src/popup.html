@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SL Marketplace Enhancer Settings</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <h1>SL Marketplace Enhancer</h1>
+    <button id="togglePlugin" class="enabled">Disable Plugin</button>
+
+    <div class="tab-container">
+      <div class="tab active" data-tab="general">General</div>
+      <div class="tab" data-tab="products">Products</div>
+      <div class="tab" data-tab="search">Search</div>
+      <div class="tab" data-tab="stores">Stores</div>
+    </div>
+
+    <div id="generalTab" class="tab-content active">
+      <p>Settings that apply to the entire marketplace.</p>
+      <div class="option">
+        <label>
+          <input type="checkbox" id="hideFeaturedItemsCategory" />
+          Hide Featured Items Category
+          <span class="tooltip"
+            >[?]
+            <span class="tooltiptext"
+              >Hides the featured items categories on the front and search
+              pages.</span
+            >
+          </span>
+        </label>
+      </div>
+    </div>
+
+    <div id="productsTab" class="tab-content">
+      <p>Settings specific to product pages.</p>
+      <div class="option">
+        <label>
+          <input type="checkbox" id="enableProductTimestamp" />
+          Show item listing date
+          <span class="tooltip"
+            >[?]
+            <span class="tooltiptext">Displays the item listing date.</span>
+          </span>
+        </label>
+      </div>
+      <div class="option">
+        <label>
+          <input type="checkbox" id="enableProductTags" />
+          Show listing tags
+          <span class="tooltip"
+            >[?]
+            <span class="tooltiptext">Displays listing tags.</span>
+          </span>
+        </label>
+      </div>
+      <div class="option">
+        <label
+          ><input type="checkbox" id="enableProductImagePreview" />Click the
+          main image to enlarge</label
+        >
+      </div>
+      <div class="option">
+        <label
+          ><input type="checkbox" id="showRelatedItems" />Show Related
+          Items</label
+        >
+      </div>
+    </div>
+
+    <div id="searchTab" class="tab-content">
+      <p>Settings for search results and category pages.</p>
+      <div class="option">
+        <label>
+          <input type="checkbox" id="enableSearchTimestamp" />
+          Show item listing dates
+          <span class="tooltip"
+            >[?]
+            <span class="tooltiptext"
+              >Displays the item listing dates in search results and on category
+              pages.</span
+            >
+          </span>
+        </label>
+      </div>
+      <div class="option">
+        <label>
+          <input type="checkbox" id="enableAdvancedFilters" />
+          Enable advanced search filters
+          <span class="tooltip"
+            >[?]
+            <span class="tooltiptext"
+              >Adds additional filtering options to search results.<br /><br />
+              <b
+                >Bear in mind that any filter selected will be applied to any
+                search result except on store pages.</b
+              ></span
+            >
+          </span>
+        </label>
+      </div>
+
+      <div id="advancedFiltersContainer" style="display: none">
+        <div class="filter-group">
+          <div class="filter-group-header">Permissions:</div>
+          <div class="option sub-option">
+            <label>
+              <input type="checkbox" id="filterCopy" />
+              Copy
+            </label>
+          </div>
+          <div class="option sub-option">
+            <label>
+              <input type="checkbox" id="filterModify" />
+              Modify
+            </label>
+          </div>
+          <div class="option sub-option">
+            <label>
+              <input type="checkbox" id="filterTransfer" />
+              Transfer
+            </label>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <div class="filter-group-header">Do not show:</div>
+          <div class="option sub-option">
+            <label>
+              <input type="checkbox" id="filterLimitedQuantities" />
+              Limited Quantities
+            </label>
+          </div>
+          <div class="option sub-option">
+            <label>
+              <input type="checkbox" id="filterDemoItems" />
+              Demo Items
+            </label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="storesTab" class="tab-content">
+      <p>Settings for store pages.</p>
+      <div class="option">
+        <label>
+          <input type="checkbox" id="enableStoreTimestamp" />
+          Show item listing dates
+          <span class="tooltip"
+            >[?]
+            <span class="tooltiptext">Displays the item listing dates.</span>
+          </span>
+        </label>
+      </div>
+      <div class="option">
+        <label
+          ><input type="checkbox" id="storeBlockingEnabled" />Enable store
+          blocking</label
+        >
+      </div>
+      <div id="storeManager" hidden>
+        <h2 class="store-heading">Blocked stores</h2>
+        <form id="addStore">
+          <label for="storeUrl">Marketplace store URL</label>
+          <div>
+            <input
+              id="storeUrl"
+              placeholder="https://marketplace.secondlife.com/stores/123"
+              required
+            /><button type="submit">Add</button>
+          </div>
+        </form>
+        <ul id="blockedStores"></ul>
+        <div id="noBlockedStores">No blocked stores on this device.</div>
+      </div>
+      <div id="storeStatus" role="status"></div>
+    </div>
+
+    <div id="statusMessage" class="status-message"></div>
+
+    <div class="footer">
+      <a
+        href="https://github.com/dash-sl/SL-Marketplace-Enhancer"
+        target="_blank"
+        rel="noopener noreferrer"
+        >GitHub repository</a
+      >
+      <span id="versionNumber" class="version"></span>
+    </div>
+
+    <script src="settings.js"></script>
+    <script src="stores.js"></script>
+    <script src="store-options.js"></script>
+    <script src="options.js"></script>
+  </body>
+</html>

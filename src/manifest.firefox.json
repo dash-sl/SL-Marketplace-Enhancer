@@ -1,0 +1,42 @@
+{
+  "manifest_version": 2,
+  "name": "SL Marketplace Enhancer",
+  "description": "Adds additional information to product and search pages of the Second Life Marketplace, such as item listing date and tags and more.",
+  "permissions": ["storage", "contextMenus"],
+  "content_scripts": [
+    {
+      "matches": ["*://marketplace.secondlife.com/*"],
+      "js": ["settings.js", "stores.js", "store-filter.js", "content.js"],
+      "run_at": "document_idle",
+      "css": ["store-filter.css"]
+    }
+  ],
+  "browser_action": {
+    "default_popup": "popup.html",
+    "default_area": "navbar",
+    "default_icon": {
+      "16": "icons/icon_16.png",
+      "48": "icons/icon_48.png",
+      "128": "icons/icon_128.png"
+    },
+    "browser_style": false
+  },
+  "options_page": "popup.html",
+  "icons": {
+    "16": "icons/icon_16.png",
+    "48": "icons/icon_48.png",
+    "128": "icons/icon_128.png"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "{0407efd9-c9f8-4fc4-af4e-8440037499cf}",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    }
+  },
+  "background": {
+    "scripts": ["stores.js", "background.js"],
+    "persistent": false
+  }
+}
